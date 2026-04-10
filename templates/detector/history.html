@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Prediction History</h2>
+<div class="table-responsive glass-card p-3">
+    <table class="table table-dark table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Filename</th>
+                <th>Type</th>
+                <th>Result</th>
+                <th>Confidence</th>
+                <th>Date</th>
+                <th>Report</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+                <tr>
+                    <td>{{ record.filename }}</td>
+                    <td>{{ record.file_type|title }}</td>
+                    <td>{{ record.prediction_result }}</td>
+                    <td>{{ record.confidence_score }}%</td>
+                    <td>{{ record.created_at }}</td>
+                    <td><a class="btn btn-sm btn-outline-info" href="{% url 'download_report' record.id %}">Download</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6" class="text-center">No predictions yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center p-5 glass-card">
+    <h1 class="display-5 fw-bold">AI Deepfake Detection</h1>
+    <p class="lead text-secondary">Upload images or videos and detect REAL vs DEEPFAKE with confidence scores.</p>
+    <a class="btn btn-primary btn-lg mt-3" href="{% url 'upload' %}">Start Detection</a>
+</div>
+{% endblock %}

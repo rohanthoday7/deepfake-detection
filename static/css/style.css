@@ -1,0 +1,25 @@
+body {
+    background: linear-gradient(180deg, #0f172a, #020617);
+    min-height: 100vh;
+}
+
+.glass-card {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+}
+
+.drop-zone {
+    border: 2px dashed #475569;
+    border-radius: 14px;
+    padding: 3rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.drop-zone.dragover {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+}

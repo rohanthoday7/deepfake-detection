@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Upload Image or Video</h2>
+<form id="uploadForm" method="post" enctype="multipart/form-data" action="{% url 'detect' %}">
+    {% csrf_token %}
+    <div id="dropZone" class="drop-zone mb-3">
+        <p class="mb-1">Drag and drop file here</p>
+        <small class="text-secondary">or click to browse</small>
+        <input id="fileInput" type="file" name="uploaded_file" class="d-none" accept=".jpg,.jpeg,.png,.mp4,.avi,.mov,.mkv">
+    </div>
+    <div id="previewWrapper" class="mb-3 d-none">
+        <h6>Preview</h6>
+        <img id="imagePreview" class="img-fluid rounded d-none" alt="Image preview">
+        <video id="videoPreview" class="w-100 rounded d-none" controls></video>
+    </div>
+    <button class="btn btn-success" type="submit">Detect</button>
+</form>
+<div id="loading" class="d-none mt-4">
+    <div class="spinner-border text-info" role="status"></div>
+    <span class="ms-2">Running deepfake prediction...</span>
+</div>
+{% endblock %}
