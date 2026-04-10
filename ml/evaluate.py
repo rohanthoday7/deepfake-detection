@@ -14,9 +14,11 @@ from ml.dataset_loader import build_dataloaders
 def evaluate(dataset_root: str, model_path: str, batch_size: int, arch: str, out_dir: str) -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dataloaders, _ = build_dataloaders(dataset_root, batch_size=batch_size)
-    model = build_model(arch=arch, num_classes=2, pretrained=False).to(device)
     checkpoint = torch.load(model_path, map_location=device)
-    state_dict = checkpoint["model_state_dict"] if "model_state_dict" in checkpoint else checkpoint
+    if isinstance(checkpoint, dict):
+        arch = checkpoint.get("arch", arch)
+    model = build_model(arch=arch, num_classes=2, pretrained=False).to(device)
+    state_dict = checkpoint["model_state_dict"] if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint else checkpoint
     history = checkpoint.get("history", {}) if isinstance(checkpoint, dict) else {}
     model.load_state_dict(state_dict)
     model.eval()

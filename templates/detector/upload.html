@@ -1,22 +1,61 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2 class="mb-4">Upload Image or Video</h2>
 <form id="uploadForm" method="post" enctype="multipart/form-data" action="{% url 'detect' %}">
     {% csrf_token %}
-    <div id="dropZone" class="drop-zone mb-3">
-        <p class="mb-1">Drag and drop file here</p>
-        <small class="text-secondary">or click to browse</small>
-        <input id="fileInput" type="file" name="uploaded_file" class="d-none" accept=".jpg,.jpeg,.png,.mp4,.avi,.mov,.mkv">
+    <div class="app">
+        <div class="bg">
+            <div class="bg-grid"></div>
+            <div class="bg-glow"></div>
+            <div class="bg-glow2"></div>
+        </div>
+
+        <div class="content">
+            <h2 class="sr-only">Deepfake detection upload</h2>
+            <div id="upload-view">
+                <div class="top-bar">
+                    <div class="logo-mark">
+                        <div class="logo-dot"></div>
+                        <span class="logo-text">Veridex</span>
+                    </div>
+                    <span class="status-pill">model v2.4</span>
+                </div>
+
+                <div class="hero-title">Is it <em>real?</em></div>
+                <div class="hero-sub">drop a file - we'll tell you</div>
+
+                <div class="tabs" role="group">
+                    <button type="button" class="tab active" data-kind="image">image</button>
+                    <button type="button" class="tab" data-kind="video">video</button>
+                </div>
+
+                <div class="drop-zone" id="dz">
+                    <div class="upload-icon">
+                        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <p class="dz-label">drop file here or click to browse</p>
+                    <p class="dz-sub" id="fmt">jpg - png - webp - gif</p>
+                </div>
+                <input type="file" id="fi" name="uploaded_file" accept="image/*" class="d-none">
+
+                <div class="preview-wrap" id="pv">
+                    <div class="preview-img-frame">
+                        <img id="pimg" src="" alt="preview">
+                        <video id="pvid" class="d-none w-100" controls></video>
+                    </div>
+                    <div class="preview-meta">
+                        <span id="pname" style="font-size:11px;color:rgba(255,255,255,0.3);"></span>
+                        <button type="button" class="remove-btn" id="removeBtn">remove</button>
+                    </div>
+                </div>
+
+                <button class="analyze-btn" id="abtn" style="display:none" type="submit">analyze -&gt;</button>
+            </div>
+
+            <div class="loading-wrap" id="lw">
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="pb"></div></div>
+                <div class="step-list" id="sl"></div>
+            </div>
+        </div>
     </div>
-    <div id="previewWrapper" class="mb-3 d-none">
-        <h6>Preview</h6>
-        <img id="imagePreview" class="img-fluid rounded d-none" alt="Image preview">
-        <video id="videoPreview" class="w-100 rounded d-none" controls></video>
-    </div>
-    <button class="btn btn-success" type="submit">Detect</button>
 </form>
-<div id="loading" class="d-none mt-4">
-    <div class="spinner-border text-info" role="status"></div>
-    <span class="ms-2">Running deepfake prediction...</span>
-</div>
 {% endblock %}

@@ -57,6 +57,12 @@ dataset/
 python -m ml.train --dataset_root dataset --epochs 10 --batch_size 32 --lr 0.001 --model_out deepfake_model.pth --arch efficientnet_b0
 ```
 
+## Validate Dataset (recommended before training)
+
+```bash
+python -m ml.validate_dataset --dataset_root dataset
+```
+
 ## Test
 
 ```bash
